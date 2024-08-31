@@ -1,0 +1,18 @@
+font0.png
+    PC Face collection
+    URL: github.com/susam/pcface.git
+    License: CC0 1.0 Universal Public Domain Dedication
+
+font0.tsx
+white.act
+    Daniel T. Borelli
+    Tileset .tsx : www.mapeditor.org
+    Palette .act : mtpaint.sourceforge.net
+    License: CC0 1.0 Universal Public Domain Dedication
+
+pause.wav
+    Fupi
+    URL: https://opengameart.org/content/8bit-menu-highlight
+    License: CC0 1.0 Universal Public Domain Dedication
+
+

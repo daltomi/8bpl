@@ -1,0 +1,116 @@
+$rev.: alpha, game template
+
+╔══════════════════════════╗
+  8-bit por Linux - 8bpl
+╚══════════════════════════╝
+
+⬢ Repositorio: https://codeberg.org/daltomi/8bpl
+
+
+► Manual de ayuda
+
+    ⬢ Descripción:
+
+    Proyecto sólo para usuarios.
+    Contiene el código fuente del juego para ser compilado e instalado.
+
+    ⬢ Dependencias:
+
+    - librerías de desarrollo: SDL2, SDL2-Mixer y afines
+    - compilador gcc (o clang), soporte C11
+
+    Nota: si usted es un desarrollador, e intenta participar, debería obtener
+    la base de desarrollo; éste archivo de distribución no es para
+    desarrolladores y/o colaboradores en general.
+
+════════════════════════════════════════════════════════════════════
+
+A continuación se indica los pasos para compilar el código fuente del proyecto.
+
+► Pasos a realizar
+
+1) Configurar:
+
+    $ ./configure CFLAGS="-O2"
+
+    Nota: por defecto el 'path' de instalación es '/usr/local' pero puede optar
+    por otro con la opción '--prefix', por ejemplo:
+
+        $ ./configure CFLAGS="-O2" --prefix=/home/<usted>/.local
+
+    Sugerencia: configure para instalar el juego es su directorio 'home' como
+    muestra el ejemplo anterior, así evita requerir permisos de
+    administrador al instalar (paso 3).
+
+
+2) Compilar:
+
+    $ make
+
+    ⚡Nota: una vez que la compilación haya finalizado no ejecute el juego desde
+      el directorio del proyecto: './game' porque no funcionará, el juego debe
+      ser instalado.
+
+
+3) Instalar:
+
+    $ make install
+
+    ⚡Nota: puede que necesite permisos de administrador según la  opción
+    establecida en '--prefix' (paso 1). Por ejemplo, para un
+    '--prefix=/home/<usted>/.local' no sería requerido los permisos de
+    administrador.
+
+    ⚡Nota: se espera que la opción indicada en '--prefix' como 'path' de
+    instalación esté también establecida en su variable de entorno '$PATH',
+    sino al ejecutar el juego su 'shell' no lo encontrará.
+
+
+4) Ejecutar el juego:
+
+    Una vez que el juego se encuentra instalado puede ejecutarlo desde su
+    terminal:
+
+    $ game
+
+    Nota: el nombre puede variar al memento de escribir este README.
+
+
+5) Desinstalar:
+
+    Sólo podrá desinstalar si mantiene, o vuelve a crear, la configuración del
+    paso 1:
+
+    $ make uninstall
+
+    ⚡Nota: si vuelve a recrear la configuración del paso 1, debe indicar
+    exactamente el '--prefix' configurado en su momento.
+
+    Nota: puede que necesite permisos de administrador según la opción
+    establecida en '--prefix'.
+
+════════════════════════════════════════════════════════════════════
+
+► Reporte de errores
+
+    - de configuración:
+        Lea los informes del archivo config.log.
+        Si le es posible incluya el archivo como adjunto en su reporte.
+
+        Nota de privacidad: éste archivo config.log puede mostrar su nombre
+        de '$HOME' entre otros datos de su sistema. Revíselo antes de enviarlo
+        como adjunto en un reporte.
+
+    - de compilación:
+        Lea los informes de registro que se muestran en su terminal e
+        inclúyalos en su reporte.
+
+    - de ejecución:
+        Lea los informes de registro que se muestran en su terminal e
+        inclúyalos en su reporte.
+
+
+════════════════════════════════════════════════════════════════════
+► Créditos:
+    Lea el archivo CREDITS.
+

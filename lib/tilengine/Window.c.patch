@@ -1,0 +1,82 @@
+diff --git a/home/dani/Tilengine/src/Window.c b/src/Window.c
+index a5bccc4..ab6598f 100644
+--- a/home/dani/Tilengine/src/Window.c
++++ b/src/Window.c
+@@ -43,6 +43,7 @@ static char*		 window_title;
+ 
+ static int			last_key;
+ static TLN_SDLCallback sdl_callback = NULL;
++static bool windowHaveFocus = false;
+ 
+ /* player input */
+ typedef struct
+@@ -598,8 +599,9 @@ bool TLN_ProcessWindow (void)
+ 	int input = 0;
+ 	int c;
+ 
+-	if (done)
+-		return false;
++    done = false;
++//	if (done)
++//		return false;
+ 
+ 	/* dispatch message queue */
+ 	while (SDL_PollEvent (&evt))
+@@ -684,6 +686,25 @@ bool TLN_ProcessWindow (void)
+ 					ProcessJoyaxisInput ((TLN_Player)c, joyaxisevt->axis, joyaxisevt->value);
+ 			}
+ 			break;
++
++		case SDL_WINDOWEVENT:
++		   switch(evt.window.event) {
++		   case SDL_WINDOW_HIDDEN:
++		   case SDL_WINDOWEVENT_LEAVE:
++		   case SDL_WINDOWEVENT_FOCUS_LOST:
++				   windowHaveFocus = false;
++				   break;
++#if SDL_VERSION_ATLEAST(2,0,5)
++		   case SDL_WINDOWEVENT_TAKE_FOCUS:
++#endif
++		   case SDL_WINDOW_SHOWN:
++		   case SDL_WINDOWEVENT_ENTER:
++		   case SDL_WINDOWEVENT_RESTORED:
++		   case SDL_WINDOWEVENT_EXPOSED:
++				   windowHaveFocus = true;
++				   break;
++			}
++		   break;
+     	}
+ 
+ 		/* procesa eventos de usuario */
+@@ -691,9 +712,9 @@ bool TLN_ProcessWindow (void)
+ 			sdl_callback(&evt);
+ 	}
+ 
+-	/* delete */
+-	if (done)
+-		TLN_DeleteWindow ();
++//	/* delete */
++//	if (done)
++//		TLN_DeleteWindow ();
+ 
+ 	return TLN_IsWindowActive ();
+ }
+@@ -714,6 +735,18 @@ bool TLN_IsWindowActive (void)
+ 	return !done;
+ }
+ 
++/*!
++ * \brief
++ * Checks window focus
++ *
++ * \returns
++ * True id window have focus
++ */
++bool TLN_WindowHaveFocus(void)
++{
++	return windowHaveFocus;
++}
++
+ /*!
+  * \brief
+  * Thread synchronization for multithreaded window. Waits until the current

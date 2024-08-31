@@ -1,0 +1,12 @@
+diff --git a/home/dani/Tilengine/include/Tilengine.h b/include/Tilengine.h
+index 07879a9..f475627 100644
+--- a/home/dani/Tilengine/include/Tilengine.h
++++ b/include/Tilengine.h
+@@ -471,6 +471,7 @@ TLNAPI int TLN_GetWindowWidth(void);
+ TLNAPI int TLN_GetWindowHeight(void);
+ TLNAPI int TLN_GetWindowScaleFactor(void);
+ TLNAPI void TLN_SetWindowScaleFactor(int);
++TLNAPI bool TLN_WindowHaveFocus(void);
+ /**@}*/
+ 
+ /**
