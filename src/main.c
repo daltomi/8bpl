@@ -55,14 +55,14 @@ int main (void)
     TLN_SetLogLevel(TLN_LOG_ERRORS);
 #endif
 
+    TLN_CreateWindow(NULL, CWF_S2);
+
     //~ Opciones: TLN_CRT_APERTURE, TLN_CRT_SHADOW
     TLN_ConfigCRTEffect(TLN_CRT_SHADOW, false);
 
     TLN_SetLoadPath(ASSETS_DIR);
 
     TLN_SetFrameCallback(frame_callback);
-
-    TLN_CreateWindow(NULL, CWF_S2);
 
     audio_init();
     board_init();
