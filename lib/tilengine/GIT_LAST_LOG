@@ -1,1 +1,11 @@
-master: Merge pull request #115 from thechampagne/master eab1387
+commit d4f87372489082d12e5b783fd06ab6f36cc4db46
+
+Author: Marc Palacios Domènech <megamarc@hotmail.com>
+Date:   Sun Sep 29 19:03:16 2024 +0200
+
+    Tilengine 2.15.3
+    * Fixes bug with multiple tilesets per tilemap when not correlative
+    * Expands nº of tilesets per tilemap up to 16
+    * Palettes always allocate 256 colors. Avoids crash when assigning a palette with less colors than used by the tileset
+    * Mode7.c: fixes wrong type for some objects
+    * closes #113, #120
