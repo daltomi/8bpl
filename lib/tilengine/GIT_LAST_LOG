@@ -1,11 +1,8 @@
-commit d4f87372489082d12e5b783fd06ab6f36cc4db46
+commit 063f828f6583a01cbc56d7701d9a9a54d49ef3bb
+Merge: d4f8737 4fb0ca7
+Author: megamarc <megamarc@hotmail.com>
+Date:   Sat Mar 7 09:40:20 2026 +0100
 
-Author: Marc Palacios Domènech <megamarc@hotmail.com>
-Date:   Sun Sep 29 19:03:16 2024 +0200
+    Merge pull request #136 from daltomi/fix-out-of-bounds
 
-    Tilengine 2.15.3
-    * Fixes bug with multiple tilesets per tilemap when not correlative
-    * Expands nº of tilesets per tilemap up to 16
-    * Palettes always allocate 256 colors. Avoids crash when assigning a palette with less colors than used by the tileset
-    * Mode7.c: fixes wrong type for some objects
-    * closes #113, #120
+    Fixed out of bounds when accessing variable
